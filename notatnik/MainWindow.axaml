@@ -4,6 +4,23 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="notatnik.MainWindow"
-        Title="notatnik">
-    Welcome to Avalonia!
+        Width="520" Height="500"
+        WindowStartupLocation="CenterScreen"
+        Title="Notatnik">
+    <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+        <TextBlock Grid.Row="0" Text="Tytuł" FontWeight="Bold" />
+        <TextBox Grid.Row="1" Name="TitleBox" AutomationProperties.AutomationId="TitleBox" Margin="0,4,0,8" />
+
+        <TextBlock Grid.Row="2" Text="Treść" FontWeight="Bold" />
+        <TextBox Grid.Row="3" Name="ContentBox" AutomationProperties.AutomationId="ContentBox"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="100" Margin="0,4,0,8" />
+
+        <Button Grid.Row="4" Name="SaveButton" AutomationProperties.AutomationId="SaveButton"
+                Content="Zapisz" HorizontalAlignment="Left" Padding="24,6" />
+
+        <StackPanel Grid.Row="5" Margin="0,12,0,0">
+            <TextBlock Text="Zapisane notatki" FontWeight="Bold" Margin="0,0,0,4" />
+            <ListBox Name="NotesList" AutomationProperties.AutomationId="NotesList" />
+        </StackPanel>
+    </Grid>
 </Window>
