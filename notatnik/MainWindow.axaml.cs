@@ -48,12 +48,20 @@ public partial class MainWindow : Window
         var existing = File.Exists(NotesFile) ? File.ReadAllText(NotesFile).TrimEnd() : string.Empty;
         var newText = existing.Length == 0 ? entry : entry + "\n\n" + existing;
 
-        File.WriteAllText(NotesFile, newText);
+        try
+        {
+            File.WriteAllText(NotesFile, newText);
+            StatusText.Text = "Zapisano";
 
-        _titles.Insert(0, title);
-        NotesList.ItemsSource = _titles.ToArray();
+            _titles.Insert(0, title);
+            NotesList.ItemsSource = _titles.ToArray();
 
-        TitleBox.Text = string.Empty;
-        ContentBox.Text = string.Empty;
+            TitleBox.Text = string.Empty;
+            ContentBox.Text = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = $"Nie udało się zapisać: {ex.Message}";
+        }
     }
 }

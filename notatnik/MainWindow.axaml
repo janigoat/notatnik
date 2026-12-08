@@ -15,8 +15,11 @@
         <TextBox Grid.Row="3" Name="ContentBox" AutomationProperties.AutomationId="ContentBox"
                  AcceptsReturn="True" TextWrapping="Wrap" Height="100" Margin="0,4,0,8" />
 
-        <Button Grid.Row="4" Name="SaveButton" AutomationProperties.AutomationId="SaveButton"
-                Content="Zapisz" HorizontalAlignment="Left" Padding="24,6" />
+        <StackPanel Grid.Row="4" Spacing="6">
+            <Button Name="SaveButton" AutomationProperties.AutomationId="SaveButton"
+                    Content="Zapisz" HorizontalAlignment="Left" Padding="24,6" />
+            <TextBlock Name="StatusText" AutomationProperties.AutomationId="StatusText" />
+        </StackPanel>
 
         <StackPanel Grid.Row="5" Margin="0,12,0,0">
             <TextBlock Text="Zapisane notatki" FontWeight="Bold" Margin="0,0,0,4" />
